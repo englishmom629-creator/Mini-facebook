@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قصصي ومقالاتي</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background-color: #fff0f6;
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      padding: 20px;
+    }
+
+    .story-container {
+      max-width: 800px;
+      margin: auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #d81b60;
+    }
+
+    .story-form input,
+    .story-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .story-form button {
+      background-color: #d81b60;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .story {
+      background-color: #fff8fb;
+      border: 1px solid #ffd6e8;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .story h3 {
+      margin: 0;
+      color: #ad1457;
+    }
+
+    .story p {
+      margin-top: 10px;
+      color: #444;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="story-container">
+    <h1>📖 قصصي ومقالاتي</h1>
+    
+    <div class="story-form">
+      <input type="text" id="story-title" placeholder="عنوان القصة أو المقال" />
+      <textarea id="story-content" rows="6" placeholder="ابدأي بالكتابة..."></textarea>
+      <button onclick="addStory()">نشر ✍️</button>
+    </div>
+
+    <div id="stories-list">
+      <!-- القصص المنشورة هتظهر هنا -->
+    </div>
+  </div>
+
+  <script>
+    function addStory() {
+      const title = document.getElementById("story-title").value.trim();
+      const content = document.getElementById("story-content").value.trim();
+
+      if (!title || !content) {
+        alert("اكتبي العنوان والمحتوى أولاً");
+        return;
+      }
+
+      const container = document.getElementById("stories-list");
+
+      const storyBox = document.createElement("div");
+      storyBox.className = "story";
+
+      const storyTitle = document.createElement("h3");
+      storyTitle.textContent = title;
+
+      const storyContent = document.createElement("p");
+      storyContent.textContent = content;
+
+      storyBox.appendChild(storyTitle);
+      storyBox.appendChild(storyContent);
+
+      container.prepend(storyBox);
+
+      // تفريغ الحقول بعد النشر
+      document.getElementById("story-title").value = "";
+      document.getElementById("story-content").value = "";
+    }
+  <script>
+  // لو في قصة محفوظة في localStorage، أضفها تلقائيًا
+  const savedStory = JSON.parse(localStorage.getItem("lastStory"));
+  if (savedStory) {
+    const container = document.getElementById("stories-list");
+
+    const storyBox = document.createElement("div");
+    storyBox.className = "story";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = savedStory.title;
+
+    const p = document.createElement("p");
+    p.textContent = savedStory.content;
+
+    storyBox.appendChild(h3);
+    storyBox.appendChild(p);
+    container.prepend(storyBox);
+
+    // ممكن تمسحيها بعد العرض لو مش عايزة تتكرر
+    localStorage.removeItem("lastStory");
+  }
+</script>
+  <script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const savedStory = JSON.parse(localStorage.getItem("lastStory"));
+    
+    if (savedStory) {
+      const container = document.getElementById("stories-list");
+      if (!container) return; // ✅ لو العنصر مش موجود، ما تعملش حاجة
+
+      const storyBox = document.createElement("div");
+      storyBox.className = "story";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = savedStory.title;
+
+      const p = document.createElement("p");
+      p.textContent = savedStory.content;
+
+      storyBox.appendChild(h3);
+      storyBox.appendChild(p);
+      container.prepend(storyBox);
+
+      // احذف القصة بعد العرض (اختياري)
+      localStorage.removeItem("lastStory");
+    }
+  });
+</script>
+</body>
+</html>

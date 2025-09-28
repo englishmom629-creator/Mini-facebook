@@ -1,0 +1,107 @@
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f0f2f5;
+  direction: rtl;
+}
+
+.top-nav {
+  background-color: #4267B2;
+  color: white;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  margin-right: 20px;
+  font-size: 1rem;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.create-post {
+  background: white;
+  margin: 20px;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.create-post textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+}
+
+.create-post input[type="file"] {
+  margin-top: 10px;
+}
+
+.create-post button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background-color: #4267B2;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.post {
+  background: white;
+  margin: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.post .media {
+  margin-top: 10px;
+}
+
+.post img, .post video {
+  max-width: 100%;
+  border-radius: 5px;
+}
+
+.post .actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.post .actions button {
+  padding: 5px 10px;
+  border: none;
+  background-color: #e4e6eb;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.post .actions button:hover {
+  background-color: #d8dadf;
+}
+
+.comments-container {
+  margin-top: 10px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+}
+
+.comment {
+  margin-top: 5px;
+  padding: 5px;
+  background-color: #f5f6f7;
+  border-radius: 5px;
+}
+

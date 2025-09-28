@@ -1,0 +1,98 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+  color: #333;
+  direction: rtl;
+}
+
+.main-header {
+  background-color: #4267B2;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.upload-section {
+  background: white;
+  margin: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.upload-section textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+}
+
+.upload-section input[type="file"] {
+  margin: 10px 0;
+}
+
+.upload-section button {
+  background-color: #4267B2;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.videos-section {
+  margin: 20px;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  background: white;
+  border-radius: 8px;
+  overflow: ;visible
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-card video {
+  width: 100%;
+  height: auto;
+}
+
+.video-card .desc {
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.video-card .actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.video-card .actions button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #e4e6eb;
+}
+
+.video-card .actions button:hover {
+  background: #d8dadf;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+

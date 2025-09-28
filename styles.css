@@ -1,0 +1,252 @@
+/* إعادة تهيئة بسيطة */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: sans-serif;
+  background-color: #f0f2f5;
+  direction: rtl;
+}
+
+/* الحاوية العامة */
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* الهيدر */
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  background: #4267B2;
+  color: white;
+}
+.top-bar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.top-bar .search-box {
+  flex: 1;
+  margin: 0 20px;
+}
+.top-bar .search-box input {
+  width: 100%;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: none;
+}
+.top-bar .top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top-bar button {
+  background: #365899;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.profile-menu {
+  position: relative;
+}
+.profile-menu img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.profile-menu .dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 45px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.profile-menu:hover .dropdown-menu {
+  display: block;
+}
+.profile-menu .dropdown-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+.profile-menu .dropdown-menu button:hover {
+  background: #f0f0f0;
+}
+
+/* القسم الخلفي + البروفايل */
+.cover-profile {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+.cover-photo {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.cover-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.3);
+}
+.profile-info {
+  position: absolute;
+  bottom: -40px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.profile-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid white;
+  object-fit: cover;
+}
+.profile-info h2 {
+  color: white;
+  text-shadow: 1px 1px 2px black;
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+  display: flex;
+  padding: 60px 20px 20px;
+  gap: 20px;
+}
+.left-sidebar, .right-sidebar {
+  width: 200px;
+}
+.feed {
+  flex: 1;
+}
+
+/* مربع إنشاء المنشور */
+.create-post {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.create-post textarea {
+  width: 100%;
+  min-height: 80px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 8px;
+  resize: vertical;
+}
+.post-controls {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.post-controls input[type="color"] {
+  width: 40px;
+  height: 40px;
+  border: none;
+  padding: 0;
+}
+.post-controls button {
+  padding: 8px 16px;
+  background: #4267B2;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* المنشورات المعروضة */
+.post {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  padding: 10px;
+}
+.post .post-content {
+  margin-bottom: 10px;
+}
+
+/* فيديوهات قصيرة */
+#short-videos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#short-videos video {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.profile-large-pic {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  display: block;
+  margin: 10px auto;
+}
+.user-profile {
+  text-align: center;
+  margin: 30px auto;
+}
+
+.profile-pic-large {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #4267B2;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.username {
+  font-size: 26px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #222;
+}
+
+.posts-section {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+.post {
+  background-color: #f0f2f5;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  font-size: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.post-content {
+  margin: 0;
+  color: #333;
+  line-height: 1.5;
+}
+
